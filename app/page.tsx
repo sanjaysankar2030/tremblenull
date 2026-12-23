@@ -83,7 +83,7 @@ export default function Home() {
           {[
             { label: "Intro", id: "intro" },
             { label: "About", id: "about" },
-            { label:"Tech Stack",id:"tech_stack"},
+            { label: "Tech Stack", id: "tech_stack" },
             { label: "Projects", id: "projects" },
             { label: "Experience", id: "experience" },
             { label: "Contact", id: "contact" }
@@ -195,15 +195,15 @@ export default function Home() {
                     <span className="text-xs uppercase tracking-widest">IST</span>
                   </div>
                   <span>/சஞ்சய் சங்கர்/</span>
-                  <div className="flex items-center gap-2.5 rounded-full border border-emerald-500/10 bg-emerald-500/5 px-3 py-1 text-xs font-medium text-emerald-600 dark:border-emerald-400/10 dark:bg-emerald-400/5 dark:text-emerald-400 select-none">
-                    <span className="relative flex h-2 w-2">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                      <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                    </span>
-                    <span>Open to New Opportunities</span>
-                    <span className="text-emerald-300 dark:text-emerald-700/60">•</span>
-                    <span className="font-mono text-[15px] tracking-wider uppercase opacity-80">backend_development</span>
-                  </div>
+                  {/* <div className="flex items-center gap-2.5 rounded-full border border-emerald-500/10 bg-emerald-500/5 px-3 py-1 text-xs font-medium text-emerald-600 dark:border-emerald-400/10 dark:bg-emerald-400/5 dark:text-emerald-400 select-none"> */}
+                  {/* <span className="relative flex h-2 w-2"> */}
+                  {/* <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span> */}
+                  {/* <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span> */}
+                  {/* </span> */}
+                  {/* <span>Open to New Opportunities</span> */}
+                  {/* <span className="text-emerald-300 dark:text-emerald-700/60">•</span> */}
+                  {/* <span className="font-mono text-[15px] tracking-wider uppercase opacity-80">backend_development</span> */}
+                  {/* </div> */}
                 </div>
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function Home() {
             </div>
             <hr className="w-full border-t border-gray-200 dark:border-gray-800 my-8" />
             {/* Tech Stack Section */}
-                        {/* <div id="projects" className="mt-16 mb-16 w-full text-left scroll-mt-28"> */}
+            {/* <div id="projects" className="mt-16 mb-16 w-full text-left scroll-mt-28"> */}
 
             <div id="tech_stack" className="mt-16 mb-16 w-full text-left scroll-mt-28">
               <h2 className="mb-6 text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500">
@@ -286,32 +286,38 @@ export default function Home() {
                   <div className="space-y-8 mt-4">
 
                     <div className="space-y-1">
-                      <h3 className="text-gray-900 dark:text-gray-100 font-medium">LLM Gateway Backend </h3>
-                      <p className="text-sm text-gray-400 dark:text-gray-500">Jakarta EE , MySQL</p>
-                      <p className="text-gray-600 dark:text-gray-400">Implemented a LLM middleware using Jakarta EE for with custom Embedded Tokenizer Engine for token opti-
-mization, per-client rate limiting via token bucket, automatic provider failover via MySQL.</p>
-                      <a href="https://github.com/sanjaysankar2030/phantom" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-medium text-black dark:text-white underline underline-offset-4 hover:text-gray-600 dark:hover:text-gray-300">View Details</a>
+                      <h3 className="text-gray-900 dark:text-gray-100 font-medium">Fleet Managment and Route Optimization Engine</h3>
+                      <p className="text-sm text-gray-400 dark:text-gray-500">Spring (Java)</p>
+                      <p className="text-gray-600 dark:text-gray-400">Route optimization engine for multi-stop delivery logistics using Greedy TSP, 2-opt local search, and Genetic
+                        Algorithm variants; benchmarked algorithms across 5–20 deliveries. Integrated GraphHopper API with Haversine
+                        fallback and circuit-breaker resilience.</p>
+                      <a href="https://github.com/sanjaysankar2030/Fleet-Management-and-Route-Optimization-Engine/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-medium text-black dark:text-white underline underline-offset-4 hover:text-gray-600 dark:hover:text-gray-300">View Github</a>
                     </div>
 
                     <hr className="w-full border-t border-gray-200 dark:border-gray-800 my-5" />
+
                     <div className="space-y-1">
                       <h3 className="text-gray-900 dark:text-gray-100 font-medium">Distributed File System with Content-Addressed Storage</h3>
                       <p className="text-sm text-gray-400 dark:text-gray-500">Golang</p>
                       <p className="text-gray-600 dark:text-gray-400">Serverless peer-to-peer file system in Go . Implements SHA-1 content-addressed storage (CAS) for collision-proof
-file layout, AES-256-CTR encryption for in-transit data, and gossip-based replication across all connected peers
-via TCP.</p>
-                      <a href="https://github.com/sanjaysankar2030/JetStream" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-medium text-black dark:text-white underline underline-offset-4 hover:text-gray-600 dark:hover:text-gray-300">View Details</a>
+                        file layout, AES-256-CTR encryption for in-transit data, and gossip-based replication across all connected peers
+                        via TCP.</p>
+                      <a href="https://github.com/sanjaysankar2030/JetStream" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-medium text-black dark:text-white underline underline-offset-4 hover:text-gray-600 dark:hover:text-gray-300">View Github</a>
                     </div>
+
                     <hr className="w-full border-t border-gray-200 dark:border-gray-800 my-5" />
 
                     <div className="space-y-1">
-                      <h3 className="text-gray-900 dark:text-gray-100 font-medium">Fleet Managment and Route Optimization Engine</h3>
-                      <p className="text-sm text-gray-400 dark:text-gray-500">Spring (Java)</p>
-                      <p className="text-gray-600 dark:text-gray-400">Route optimization engine for multi-stop delivery logistics using Greedy TSP, 2-opt local search, and Genetic
-Algorithm variants; benchmarked algorithms across 5–20 deliveries. Integrated GraphHopper API with Haversine
-fallback and circuit-breaker resilience.</p>
-                      <a href="https://github.com/sanjaysankar2030/Fleet-Management-and-Route-Optimization-Engine/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-medium text-black dark:text-white underline underline-offset-4 hover:text-gray-600 dark:hover:text-gray-300">View Details</a>
+                      <h3 className="text-gray-900 dark:text-gray-100 font-medium">Bingo - A Dynamic Keyboard based AI Agent Environment </h3>
+                      <p className="text-sm text-gray-400 dark:text-gray-500">Java , TamboUI </p>
+                      {/* <p className="text-gray-600 dark:text-gray-400">A fast, keyboard- and mouse-driven TUI model switcher for coding agent CLIs inside psmux */}
+                      {/* </p> */}
+                      <p className="text-gray-600 dark:text-gray-400">Switch between Pi, OpenAI Codex, Google Antigravity (agy), and OpenCode models from a single fuzzy-searchable terminal picker — opening each model in its own dedicated multiplexer tab or jumping straight back to an existing one
+                      </p>
+                      <a href="https://github.com/sanjaysankar2030/bingo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs font-medium text-black dark:text-white underline underline-offset-4 hover:text-gray-600 dark:hover:text-gray-300">View Github</a>
                     </div>
+
+
                     {/* <hr className="w-full border-t border-gray-200 dark:border-gray-800 my-5" /> */}
 
                   </div>
@@ -359,7 +365,7 @@ fallback and circuit-breaker resilience.</p>
               <hr className="w-full border-t border-gray-200 dark:border-gray-800 my-8" />
 
               <h2 id="experience" className="text-gray-900 dark:text-gray-100 font-medium text-lg scroll-mt-28">
-                Experience
+                Experience and OpenSource Contributions
               </h2>
               <div className="mt-8 space-y-12">
                 {/* Internship 1: Infotact */}
@@ -389,30 +395,27 @@ fallback and circuit-breaker resilience.</p>
                 <div className="group relative">
                   <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-baseline">
                     <h3 className="text-gray-900 dark:text-gray-100 font-medium text-lg">
-                      Cognifiz Solutions
+                      Spring Initilzr TUI
                     </h3>
                     <p className="text-sm font-medium text-gray-500 dark:text-gray-400">
-                      Machine Learning Intern
+                      OpenSource Contribution
                     </p>
                   </div>
                   <div className="mt-4 space-y-3 text-gray-600 dark:text-gray-400">
                     <p>
-                      Developed and deployed predictive models, focusing on the end-to-end machine learning lifecycle
-                      from data preprocessing to model evaluation.
+                      Contributed to a Terminal Based Spring Boot Initializer with a custom terminal user interface with vim modal
+                      text editing.
                     </p>
                     <ul className="list-disc list-inside space-y-1.5 pl-2 text-sm leading-relaxed">
-                      <li>Conducted exploratory data analysis (EDA) on large datasets to extract actionable insights and key features.</li>
-                      <li>Implemented and fine-tuned supervised and unsupervised learning algorithms to solve specific business challenges.</li>
-                      <li>Collaborated on integrating ML models into existing software architectures for efficient real-time inference.</li>
+                      <li>Conducted detailed analysis and hands on testing on the terminal user interface .</li>
+                      <li>Implemented and tested a Theme Switcher interface on top of the existing implemetation using TamboUI and Java.</li>
+                      <li>Collaborated and Implemented the solution and also added a gruber darker theme for the tui interface .</li>
                     </ul>
                   </div>
                 </div>
 
               </div>
             </div>
-
-
-
 
             {/* Projects Spotlight Section */}
 
@@ -441,7 +444,7 @@ fallback and circuit-breaker resilience.</p>
                   <span className="text-foreground/40 mr-3">•</span>
                   Interested in my architectural approach? check out my{" "}
                   <a
-                    href="https://drive.google.com/file/d/1MDYRVpdvJEl5X34zEaPWg3zs8cKfzOI1/view?usp=sharing"
+                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing=sharing"
                     target="_blank"
                     rel="noopener "
                     className="text-black dark:text-white underline underline-offset-4 hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
@@ -481,20 +484,30 @@ fallback and circuit-breaker resilience.</p>
               <div className="max-w-2xl space-y-6 text-base leading-relaxed text-gray-600 dark:text-gray-400">
                 <div className="border-l-2 border-gray-300 dark:border-gray-700 pl-4 my-6">
                   <p className="italic text-gray-500 dark:text-gray-400">
-                    &quot;Simplicity is a great virtue but it requires hard work to achieve it and education to appreciate it. And to make things worse: complexity sells better.&quot;
+
+                    Life isn&apos;t just about passing on your genes. We can leave behind much
+                    more than just DNA. Through speech, music, literature, and movies... what
+                    we&apos;ve seen, heard, felt... anger, joy, and sorrow... these are the
+                    things I will pass on. That&apos;s what I live for. We need to pass the
+                    torch, and let our children read our messy and sad history by its light.
+                    We have all the magic of the digital age to do that with. Earth may not
+                    be forever, but we still have the responsibility to leave what traces
+                    of life we can. Building the future and keeping the past alive are one
+                    and the same thing.
                   </p>
                   <span className="block mt-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
-                    — Edsger W. Dijkstra
+                    —  Solid Snake ( Metal Gear Solid )
                   </span>
                 </div>
                 <p>
-                  I focus on the intersection of technical rigor and thoughtful architecture, driven by a need to understand systems at a fundamental level. My approach to engineering is deeply shaped by creators who prioritize building from the ground up and setting high technical standards.
+                  {/* I focus on the intersection of technical rigor and thoughtful architecture, driven by a need to understand systems at a fundamental level. My approach to engineering is deeply shaped by creators who prioritize building from the ground up and setting high technical standards. */}
+                  This quote is really relevant in the age of AI and one of my favorites, after all AI is nothing but a box that splits the next probable output that will satisfy the user . That is not how the world is build on . It is built upon ideas that people came up with themselves and defended until proven wrong . That is what makes someone human and that is what i believe in .
                 </p>
 
                 <p>
                   I highly value the low-level exploration of{' '}
                   <a href="https://www.twitch.tv/tsoding" target="_blank" rel="noopener noreferrer" className="font-medium text-black dark:text-white underline underline-offset-4 hover:opacity-70">Tsoding</a>,
-                  the minimalist, single-header utility of{' '}
+                  the minimalist, yet incredibly useful principles of{' '}
                   <a href="https://nothings.org/" target="_blank" rel="noopener noreferrer" className="font-medium text-black dark:text-white underline underline-offset-4 hover:opacity-70">Sean Barrett</a>,
                   and the exceptional technical breadth of{' '}
                   <a href="https://www.bellard.org/" target="_blank" rel="noopener noreferrer" className="font-medium text-black dark:text-white underline underline-offset-4 hover:opacity-70">Fabrice Bellard</a>.

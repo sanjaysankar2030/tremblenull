@@ -57,7 +57,7 @@ const categories = [
 const marqueeSkills = categories.flatMap(c => c.skills);
 
 export function TechStack() {
-    const [isExpanded, setIsExpanded] = useState(false);
+    const [isExpanded, setIsExpanded] = useState(true);
 
     return (
         <div className="w-full space-y-4">
