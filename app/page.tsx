@@ -431,7 +431,7 @@ export default function Home() {
 
                   View my professional experience and technical background in my{" "}
                   <a
-                    href="https://drive.google.com/file/d/1MDYRVpdvJEl5X34zEaPWg3zs8cKfzOI1/view?usp=sharing"
+                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing"
                     target="_blank"
                     rel="s noreferrer"
                     className="text-black dark:text-white underline underline-offset-4 hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
@@ -444,7 +444,7 @@ export default function Home() {
                   <span className="text-foreground/40 mr-3">•</span>
                   Interested in my architectural approach? check out my{" "}
                   <a
-                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing=sharing"
+                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing"
                     target="_blank"
                     rel="noopener "
                     className="text-black dark:text-white underline underline-offset-4 hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
@@ -573,7 +573,7 @@ export default function Home() {
                     <FaXTwitter className="h-5 w-5" />
                   </a>
                   <a
-                    href="https://drive.google.com/file/d/1MDYRVpdvJEl5X34zEaPWg3zs8cKfzOI1/view?usp=sharing"
+                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
@@ -604,13 +604,13 @@ export default function Home() {
                   <a href="https://github.com/sanjaysankar2030" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="GitHub">
                     <Github className="h-5 w-5" />
                   </a>
-                  <a href="https://linkedin.com/sankarsanjay/" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="LinkedIn">
+                  <a href="https://linkedin.com/in/sankarsanjay/" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="LinkedIn">
                     <Linkedin className="h-5 w-5" />
                   </a>
                   <a href="https://x.com/tremblenull" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="Twitter/X">
                     <FaXTwitter className="h-5 w-5" />
                   </a>
-                  <a href="https://drive.google.com/file/d/1MDYRVpdvJEl5X34zEaPWg3zs8cKfzOI1/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="YouTube">
+                  <a href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="YouTube">
                     <Youtube className="h-5 w-5" />
                   </a>
                   <button
