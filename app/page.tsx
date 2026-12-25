@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Github, Linkedin, Youtube, Calendar, Bot, User, QrCode, X, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { FaXTwitter } from "react-icons/fa6";
 import { CgFileDocument } from "react-icons/cg";
@@ -86,7 +87,7 @@ export default function Home() {
             { label: "Tech Stack", id: "tech_stack" },
             { label: "Projects", id: "projects" },
             { label: "Experience", id: "experience" },
-            { label: "Contact", id: "contact" }
+            { label: "Contact", id: "contact" },
           ].map((nav) => (
             <a
               key={nav.id}
@@ -97,6 +98,13 @@ export default function Home() {
               {nav.label}
             </a>
           ))}
+	  {/* blog link */}
+	  <Link
+	    href="/blog/"
+	    className="rounded-full px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-black dark:text-gray-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+	  >
+	    Blog
+	  </Link>
         </div>
       )}
 

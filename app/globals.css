@@ -1,6 +1,8 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @variant dark (&:where(.dark, .dark *));
+
 :root {
   /* Crisp, matted light gray paper base */
   --background: #f0f0f0; 
