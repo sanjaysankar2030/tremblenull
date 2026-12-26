@@ -2,6 +2,7 @@ import { Github, Linkedin } from "lucide-react";
 import { FaXTwitter, FaBookOpen } from "react-icons/fa6";
 import { CgFileDocument } from "react-icons/cg";
 import { SiLeetcode } from "react-icons/si";
+import Link from "next/link";
 /* import { ThemeToggle } from "./ThemeToggle"; */
 
 export default function DesktopNav() {
@@ -37,10 +38,18 @@ export default function DesktopNav() {
         <CgFileDocument className="h-5 w-5" />
       </a>
 
-      <a href="/blog" title="Blog"
-        className="hover:text-black dark:hover:text-white transition-colors hover:scale-110">
-        <FaBookOpen className="h-5 w-5" />
-      </a>
+      {/* <Link
+	  href="/blog" title="Blog"
+          className="hover:text-black dark:hover:text-white transition-colors hover:scale-110">
+          <FaBookOpen className="h-5 w-5" />
+	  </Link>
+	*/}
+      <Link
+	href="/blog/"
+	className="rounded-full px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-100 hover:text-black dark:text-gray-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+      >
+          <FaBookOpen className="h-5 w-5" />
+      </Link>
 
       <a href="https://neetcode.io/user/CoolWarg229"
         target="_blank" rel="noopener noreferrer"
