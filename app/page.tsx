@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, Youtube, Calendar, Bot, User, QrCode, X, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { Github, Linkedin, Youtube, Calendar, Bot, User, QrCode, X, Menu, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { FaBookOpen } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { CgFileDocument } from "react-icons/cg";
 import { SiLeetcode } from "react-icons/si";
 import { ExperienceItem } from "./components/ExperienceItem";
+import DesktopNav from "./components/DesktopNav";
 import { GithubGraph } from "./components/GithubGraph";
 import { TechStack } from "./components/TechStack";
 import { useState, useEffect } from "react";
@@ -29,6 +31,7 @@ export default function Home() {
   const [time, setTime] = useState<string>("");
   const [showQR, setShowQR] = useState(false);
   const [mode, setMode] = useState<"human" | "agent">("human");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   // FIX: removed unused libraryExpanded state
 
   const { setTheme, resolvedTheme } = useTheme();
@@ -110,11 +113,12 @@ export default function Home() {
 
       {/* FIX: Top-right controls — mode toggle + theme toggle (theme toggle visible on mobile here) */}
       <div className="fixed top-4 right-4 z-50 flex items-center gap-3 sm:top-6 sm:right-6">
-        {/* Theme toggle visible on mobile since sidebar is hidden */}
-        <div className="sm:hidden">
-          <ThemeToggle />
-        </div>
-
+        {/* Theme toggle visible on mobile since sidebar is hidden
+            <div className="sm:hidden">
+            <ThemeToggle />
+            </div>
+	  */}
+	<ThemeToggle/>
         <button
           onClick={() => setMode(mode === "human" ? "agent" : "human")}
           className="group relative flex h-7 w-12 cursor-pointer rounded-full bg-gray-200 dark:bg-zinc-700 p-1 transition-colors duration-200 ease-in-out hover:bg-gray-300 dark:hover:bg-zinc-600 focus:outline-none"
@@ -133,6 +137,109 @@ export default function Home() {
           </div>
         </button>
       </div>
+
+      {/* Mobile hamburger menu and navigation drawer */}
+      {mode === "human" && (
+        <div className="lg:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            className="fixed left-4 top-4 z-[70] rounded-lg border border-foreground/10 bg-background/90 p-2 text-foreground shadow-sm backdrop-blur-md transition-colors hover:bg-foreground/5"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <>
+                <motion.button
+                  type="button"
+                  aria-label="Close navigation menu"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="fixed inset-0 z-[60] cursor-default bg-black/40 backdrop-blur-sm"
+                />
+
+                <motion.nav
+                  initial={{ x: "-100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "-100%" }}
+                  transition={{ type: "spring", damping: 25, stiffness: 220 }}
+                  aria-label="Mobile navigation"
+                  className="fixed bottom-0 left-0 top-0 z-[65] flex w-64 max-w-[82vw] flex-col border-r border-foreground/10 bg-background px-7 pb-8 pt-20 text-foreground shadow-xl"
+                >
+                  <p className="mb-8 font-mono text-xs uppercase tracking-widest text-foreground/40">
+                    Links and Social Media
+                  </p>
+
+                  <div className="flex flex-col gap-7 text-sm text-foreground/70">
+                    <a
+                      href="https://github.com/sanjaysankar2030"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 transition-colors hover:text-foreground"
+                    >
+                      <Github className="h-4 w-4" /> GitHub
+                    </a>
+                    <a
+                      href="https://linkedin.com/in/sankarsanjay/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 transition-colors hover:text-foreground"
+                    >
+                      <Linkedin className="h-4 w-4" /> LinkedIn
+                    </a>
+                    <a
+                      href="https://x.com/tremblenull"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 transition-colors hover:text-foreground"
+                    >
+                      <FaXTwitter className="h-4 w-4" /> X / Twitter
+                    </a>
+                    <Link
+                      href="/blog"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 transition-colors hover:text-foreground"
+                    >
+                      <FaBookOpen className="h-4 w-4" /> Blog
+                    </Link>
+                    <a
+                      href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 transition-colors hover:text-foreground"
+                    >
+                      <CgFileDocument className="h-4 w-4" /> Resume
+                    </a>
+                    <a
+                      href="https://neetcode.io/user/CoolWarg229"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 transition-colors hover:text-foreground"
+                    >
+                      <SiLeetcode className="h-4 w-4" /> LeetCode
+                    </a>
+                  </div>
+
+                  <p className="mt-auto font-mono text-xs text-foreground/30">
+                    Sanjay Sankar / {new Date().getFullYear()}
+                  </p>
+                </motion.nav>
+              </>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
 
       <AnimatePresence mode="wait">
         {mode === "agent" ? (
@@ -163,58 +270,56 @@ export default function Home() {
             className="flex w-full max-w-2xl flex-col items-center text-center pt-8 sm:pt-4"
           >
             {/* FIX: Profile image + intro — stacks vertically on mobile, side-by-side on md+ */}
-            <div id="intro" className="w-full flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 mb-12 mb-16 scroll-mt-28">
+	    <div
+	      id="intro"
+	      className="relative w-full flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10 mb-16 scroll-mt-28"
+	    >
 
-              <div className="relative h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64 overflow-hidden flex-shrink-0 rounded-4xl">
-                <ProfileImage />
-              </div>
+	      <div className="relative h-40 w-40 sm:h-52 sm:w-52 md:h-64 md:w-64 shrink-0 overflow-hidden rounded-4xl">
+		<ProfileImage />
+	      </div>
 
-              {/* Typography Content */}
-              <div className="flex flex-col items-center md:items-start text-center md:text-left w-full min-w-0">
-                {/* FIX: removed whitespace-nowrap which caused overflow on mobile */}
-                <div className="mb- flex flex-col items-center md:items-start gap-1 w-full">
-                  <span className="font-mono text-lg sm:text-2xl md:text-33xl text-foreground/50 tracking-tight">
-                    <span className="text-foreground/30 select-none">❯ </span>
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.span
-                        key={command}
-                        initial={{ opacity: 0, y: 3 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -3 }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="inline-block align-baseline"
-                      >
-                        {command}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
+	      <div className="flex flex-col items-center md:items-start text-center md:text-left w-full min-w-0">
 
-                  <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl font-sans text-slate-800 dark:text-zinc-100 leading-tight text-center md:text-left w-full">  Sanjay Sankar
-                  </h1>
-                </div>
+		<div className="mb-2 flex flex-col items-center md:items-start gap-1 w-full">
 
-                {/* Phonetic & Time — FIX: wraps gracefully on mobile */}
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-3 text-sm sm:text-base font-semibold text-foreground/80 sm:text-lg">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-foreground/40">•</span>
-                    <span>Based In TamilNadu , India</span>
-                    <span className="text-foreground/40">•</span>
-                    <span className="tabular-nums">{time || "00:00"}</span>
-                    <span className="text-xs uppercase tracking-widest">IST</span>
-                  </div>
-                  <span>/சஞ்சய் சங்கர்/</span>
-                  {/* <div className="flex items-center gap-2.5 rounded-full border border-emerald-500/10 bg-emerald-500/5 px-3 py-1 text-xs font-medium text-emerald-600 dark:border-emerald-400/10 dark:bg-emerald-400/5 dark:text-emerald-400 select-none"> */}
-                  {/* <span className="relative flex h-2 w-2"> */}
-                  {/* <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span> */}
-                  {/* <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span> */}
-                  {/* </span> */}
-                  {/* <span>Open to New Opportunities</span> */}
-                  {/* <span className="text-emerald-300 dark:text-emerald-700/60">•</span> */}
-                  {/* <span className="font-mono text-[15px] tracking-wider uppercase opacity-80">backend_development</span> */}
-                  {/* </div> */}
-                </div>
-              </div>
-            </div>
+		  <span className="font-mono text-lg sm:text-2xl text-foreground/50 tracking-tight">
+		    <span className="text-foreground/30 select-none">❯ </span>
+
+		    <AnimatePresence mode="wait" initial={false}>
+		      <motion.span
+			key={command}
+			initial={{ opacity: 0, y: 3 }}
+			animate={{ opacity: 1, y: 0 }}
+			exit={{ opacity: 0, y: -3 }}
+			transition={{ duration: 0.6, ease: "easeOut" }}
+			className="inline-block align-baseline"
+		      >
+			{command}
+		      </motion.span>
+		    </AnimatePresence>
+		  </span>
+
+		  <h1 className="w-full text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight font-sans text-slate-800 dark:text-zinc-100 leading-tight">
+		    Sanjay Sankar
+		  </h1>
+		</div>
+
+		<div className="flex flex-wrap items-center justify-center md:justify-start gap-2 text-sm sm:text-base font-semibold text-foreground/80">
+
+		  <span>•</span>
+		  <span>Based in Tamil Nadu, India</span>
+		  <span>•</span>
+		  <span className="tabular-nums">{time || "00:00"}</span>
+		  <span className="text-xs uppercase tracking-widest">IST</span>
+		  <span>/சஞ்சய் சங்கர்/</span>
+		  <span><DesktopNav /></span>
+		</div>
+
+	      </div>
+	    </div>
+
+	    {/* <DesktopNav /> */}
 
             {/* Education Section */}
             <div className="mb-16 w-full text-left">
@@ -452,7 +557,7 @@ export default function Home() {
                   <span className="text-foreground/40 mr-3">•</span>
                   Interested in my architectural approach? check out my{" "}
                   <a
-                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing"
+                    href="/blog"
                     target="_blank"
                     rel="noopener "
                     className="text-black dark:text-white underline underline-offset-4 hover:text-gray-500 dark:hover:text-gray-400 transition-colors"
@@ -493,15 +598,9 @@ export default function Home() {
                 <div className="border-l-2 border-gray-300 dark:border-gray-700 pl-4 my-6">
                   <p className="italic text-gray-500 dark:text-gray-400">
 
-                    Life isn&apos;t just about passing on your genes. We can leave behind much
-                    more than just DNA. Through speech, music, literature, and movies... what
-                    we&apos;ve seen, heard, felt... anger, joy, and sorrow... these are the
-                    things I will pass on. That&apos;s what I live for. We need to pass the
-                    torch, and let our children read our messy and sad history by its light.
-                    We have all the magic of the digital age to do that with. Earth may not
-                    be forever, but we still have the responsibility to leave what traces
-                    of life we can. Building the future and keeping the past alive are one
-                    and the same thing.
+		    Life isn&apos;t just about passing on your genes. We can leave behind much
+		    more than just DNA. We need to pass torch, and let our children read our messy and sad history by its light.
+		    We have all the magic of the digital age to do that with.  Building the future and keeping the past alive are and the same thing.
                   </p>
                   <span className="block mt-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">
                     —  Solid Snake ( Metal Gear Solid )
@@ -547,100 +646,14 @@ export default function Home() {
                     sanjaysankar2030@gmail.com
                   </a>
                 </p>
+		<div className="flex justify-center">
+		<DesktopNav />
+		</div>
 
-                {/* FIX: Desktop-only left sidebar — hidden on mobile */}
-                <nav className="fixed left-6 top-1/2 z-50 hidden lg:flex -translate-y-1/2 flex-col items-center gap-7 rounded-3xl border border-gray-200 dark:border-zinc-700 bg-white/70 dark:bg-zinc-900/80 px-4 py-5 shadow-sm backdrop-blur-md transition-all hover:bg-white/90 dark:hover:bg-zinc-900 text-gray-400 dark:text-zinc-500">
-                  <div className="flex items-center gap-6">
-                    <ThemeToggle />
-                  </div>
-                  <a
-                    href="https://github.com/sanjaysankar2030"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
-                    title="GitHub"
-                  >
-                    <Github className="h-5 w-5" />
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/sankarsanjay"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
-                    title="LinkedIn"
-                  >
-                    <Linkedin className="h-5 w-5" />
-                  </a>
-                  <a
-                    href="https://x.com/tremblenull"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
-                    title="Twitter/X"
-                  >
-                    <FaXTwitter className="h-5 w-5" />
-                  </a>
-                  <a
-                    href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
-                    title="Resume"
-                  >
-                    <CgFileDocument className="h-5 w-5" />
-                  </a>
-                  {/* <button
-                    onClick={() => setShowQR(true)}
-                    className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
-                    title="Show QR Code"
-                  >
-                    <QrCode className="h-5 w-5" />
-                  </button> */}
-                  <a
-                    href="https://neetcode.io/user/CoolWarg229"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-black dark:hover:text-white transition-colors hover:scale-110"
-                    title="Resume"
-                  >
-                    < SiLeetcode className="h-5 w-5" />
-                  </a>
-                </nav>
-
-                {/* FIX: Mobile social row — horizontal bar at bottom, only shown on mobile */}
-                <div className="flex lg:hidden items-center justify-center gap-6 pt-4 text-gray-400 dark:text-zinc-500">
-                  <a href="https://github.com/sanjaysankar2030" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="GitHub">
-                    <Github className="h-5 w-5" />
-                  </a>
-                  <a href="https://linkedin.com/in/sankarsanjay/" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="LinkedIn">
-                    <Linkedin className="h-5 w-5" />
-                  </a>
-                  <a href="https://x.com/tremblenull" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="Twitter/X">
-                    <FaXTwitter className="h-5 w-5" />
-                  </a>
-                  <a href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="hover:text-black dark:hover:text-white transition-colors" title="YouTube">
-                    <Youtube className="h-5 w-5" />
-                  </a>
-                  <button
-                    onClick={() => setShowQR(true)}
-                    className="hover:text-black dark:hover:text-white transition-colors"
-                    title="Show QR Code"
-                  >
-                    <QrCode className="h-5 w-5" />
-                  </button>
-                </div>
               </div>
             </div>
             <div className="w-full py-6 text-center font-mono text-xs text-gray-500 flex flex-col items-center gap-1">
               <p>&copy; {new Date().getFullYear()} Sanjay Sankar. All rights reserved.</p>
-              <div className="flex items-center gap-2 text-gray-400 text-[11px] bg-gray-100 dark:bg-gray-900 px-2 py-0.5 rounded border border-gray-200 dark:border-gray-800">
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                <span>v1.0.0</span>
-                <span>•</span>
-                <span>branch: urmom</span>
-                <span>•</span>
-                <span>status: deployed</span>
-              </div>
             </div>
           </motion.main>
 

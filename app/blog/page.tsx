@@ -15,7 +15,7 @@ export default function BlogPage() {
 
           <Link
             href="/"
-            className="text-sm font-bold tracking-tight transition-colors hover:text-[#bfecac]"
+            className="text-2xl font-bold tracking-tight transition-colors hover:text-[#bfecac]"
           >
             tremblenull
           </Link>
@@ -28,22 +28,13 @@ export default function BlogPage() {
               Home
             </Link>
 
-            <span className="text-[#bfecac]">Blog</span>
           </div>
         </nav>
 
         {/* Hero */}
         <header className="relative py-24 sm:py-32">
 
-          <div className="absolute top-16 -left-16 w-72 h-72 rounded-full
-            bg-[#bfecac]/[0.06] blur-3xl pointer-events-none" />
-
           <div className="relative">
-
-            <div className="flex items-center gap-3 mb-8">
-              <span className="w-8 h-px bg-[#bfecac]" />
-
-            </div>
 
             <h1 className="max-w-3xl text-5xl sm:text-7xl font-bold
               tracking-[-0.055em] leading-[1.05]">
@@ -51,11 +42,11 @@ export default function BlogPage() {
             </h1>
 
             <p className="mt-8 max-w-xl text-base sm:text-lg leading-8 text-foreground/55">
-              Notes from building systems, understanding software,
-              exploring computer science and experimenting with ideas.
+              Notes and Introspecitve essays from experimenting with programs, understanding software,
+              exploring computer science with ideas.
             </p>
 
-            <div className="mt-10 flex items-center gap-3 text-xs text-foreground/40">
+            <div className="mt-10 flex items-center gap-3 text-sm text-foreground/40">
               <span>{posts.length} published articles</span>
             </div>
 
@@ -168,18 +159,15 @@ export default function BlogPage() {
         {/* Footer */}
         <footer className="mt-24 border-t border-foreground/10 pt-8">
 
-          <div className="flex flex-col sm:flex-row justify-between gap-4">
+          <div className="flex flex-col sm:flex-row justify-center">
 
-            <p className="text-xs text-foreground/40">
-              Built with curiosity. Powered by Markdown.
-            </p>
 
             <Link
               href="/"
-              className="text-xs text-foreground/40
+              className="text-xl text-foreground/40
                 transition-colors hover:text-[#bfecac]"
             >
-              ← Back to tremblenull
+              ←  Back to tremblenull
             </Link>
 
           </div>
