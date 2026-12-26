@@ -1,4 +1,4 @@
-
+import MermaidRenderer from "@/app/components/MermaidRenderer";
 import { getAllPosts, renderMarkdown } from "@/lib/posts";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -72,21 +72,22 @@ export default async function BlogPost({
           </div>
         </header>
 
-	<article
-	  className="
-		     prose prose-lg
-		     dark:prose-invert
-		     max-w-none
-		     prose-headings:font-semibold
-		     prose-headings:tracking-tight
-		     prose-p:leading-8
-		     prose-a:text-blue-500
-		     prose-pre:bg-[#171819]
-		     prose-pre:border
-		     prose-pre:border-white/10
-		     "
-	  dangerouslySetInnerHTML={{ __html: html }}
-	/>
+<div
+  className="
+    prose prose-lg
+    dark:prose-invert
+    max-w-none
+    prose-headings:font-semibold
+    prose-headings:tracking-tight
+    prose-p:leading-8
+    prose-a:text-blue-500
+    prose-pre:bg-[#171819]
+    prose-pre:border
+    prose-pre:border-white/10
+  "
+>
+  <MermaidRenderer html={html} />
+</div>
 	{/* Footer */}
 	<footer className="max-w-3xl mx-auto mt-24 pt-8 border-t border-foreground/10 flex justify-center">
 

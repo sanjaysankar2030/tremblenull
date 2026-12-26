@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import rehypeMermaid from "rehype-mermaid";
 import path from "node:path";
 import matter from "gray-matter";
 import { unified } from "unified";
@@ -50,6 +51,9 @@ export async function renderMarkdown(content: string) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(rehypeMermaid, {
+      strategy: "pre-mermaid",
+    })
     .use(rehypeStringify)
     .process(content);
 
