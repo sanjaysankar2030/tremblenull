@@ -366,7 +366,7 @@ export default function Home() {
               </p>
               <p>
                 open to{" "}
-                <a href="https://drive.google.com/file/d/1oqjKdbVtGpeqLFkaaNdL05044bJcgRJ5/view" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-black dark:hover:text-white transition-colors">
+                <a href="https://drive.google.com/file/d/1-YyJnq4rgp9Bb6zSc0tYplq6Lqb5Sxvf/view" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-black dark:hover:text-white transition-colors">
                   internships and campus placements
                 </a>
                 . if you&apos;re building something ambitious I will be glad to be a part of it .
